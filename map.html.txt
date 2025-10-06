@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة الخليج التفاعلية</title>
+    <style>
+        /* التنسيق عبر CSS */
+        body {
+            margin: 0; padding: 10px; font-family: 'Arial', sans-serif;
+            text-align: center; background: #ffffff; color: #333;
+            overflow: hidden; direction: rtl; /* دعم اللغة العربية */
+        }
+        h2 { font-size: 1.2em; margin-bottom: 5px; }
+        p { font-size: 0.9em; margin-top: 0; margin-bottom: 15px; }
+        .map-container {
+            position: relative; display: inline-block; max-width: 100%;
+        }
+        .map-container img {
+            width: 100%; height: auto; border: 2px solid #555; border-radius: 8px;
+        }
+        .point {
+            position: absolute; width: 15px; height: 15px;
+            background: #e74c3c; border-radius: 50%; cursor: pointer;
+            transform: translate(-50%, -50%); border: 3px solid #f9f9f9;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5); transition: transform 0.1s;
+        }
+        .point:hover { transform: translate(-50%, -50%) scale(1.2); }
+        #info {
+            margin-top: 15px; padding: 8px; font-size: 1.1em;
+            color: #2c3e50; font-weight: bold; background-color: #ecf0f1;
+            border-radius: 5px; display: inline-block; min-width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>لعبة خريطة الخليج التفاعلية 🗺️</h2>
+    <p>اضغط على أي نقطة لتعرف اسمها</p>
+
+    <div class="map-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Gulf-Arab-states-ar.png" alt="خريطة الخليج العربي">
+
+        <div class="point" style="top: 40%; left: 20%;" onclick="showInfo('جبال الحجاز')"></div>
+        <div class="point" style="top: 50%; left: 10%;" onclick="showInfo('البحر الأحمر')"></div>
+        <div class="point" style="top: 55%; left: 22%;" onclick="showInfo('سهول تهامة')"></div>
+        <div class="point" style="top: 45%; left: 45%;" onclick="showInfo('صحراء الدهناء')"></div>
+        <div class="point" style="top: 70%; left: 30%;" onclick="showInfo('جبال حضرموت')"></div>
+        <div class="point" style="top: 60%; left: 40%;" onclick="showInfo('وادي الدواسر')"></div>
+        <div class="point" style="top: 30%; left: 80%;" onclick="showInfo('جبال عمان')"></div>
+        <div class="point" style="top: 65%; left: 55%;" onclick="showInfo('صحراء الربع الخالي')"></div>
+        <div class="point" style="top: 50%; left: 35%;" onclick="showInfo('نجد')"></div>
+        <div class="point" style="top: 20%; left: 70%;" onclick="showInfo('الخليج العربي')"></div>
+    </div>
+
+    <div id="info">اضغط على النقاط 👆</div>
+
+    <script>
+        // JavaScript: وظيفة التعامل مع النقر
+        function showInfo(name) {
+            document.getElementById('info').innerText = "📍 " + name;
+        }
+    </script>
+
+</body>
+</html>
